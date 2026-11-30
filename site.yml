@@ -1,0 +1,43 @@
+- name: Настройка веб-серверов
+  hosts: webservers
+  become: true
+  tasks:
+  - name: Установить nginx
+    apt:
+      name: nginx
+      state: present
+      update_cache: yes
+    tags: package
+
+  - name: Создать корневую директорию
+    file:
+      path: "{{ root_dir }}"
+      state: directory
+    tags: config
+
+  - name: Разложить страницу
+    template:
+      src: templates/index.html.j2
+      dest: "{{ root_dir }}/index.html"
+    notify: reload nginx
+    tags: config
+
+  - name: Положить конфиг nginx
+    template:
+      src: templates/nginx.conf.j2
+      dest: /etc/nginx/sites-available/default
+    notify: reload nginx
+    tags: config
+
+  - name: Nginx запущен и в автозагрузке
+    service:
+      name: nginx
+      state: started
+      enabled: yes
+    tags: package
+
+  handlers:
+  - name: reload nginx
+    service:
+      name: nginx
+      state: reloaded

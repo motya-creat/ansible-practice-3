@@ -1,0 +1,3 @@
+root_dir: "/var/www/{{ inventory_hostname }}"
+nginx_port: 80
+app_name: "сайт"

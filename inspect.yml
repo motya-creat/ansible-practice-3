@@ -1,0 +1,8 @@
+- name: Проверка приоритетов переменных
+  hosts: webservers
+  vars:
+    nginx_port: 9000
+  tasks:
+  - name: Показать nginx_port
+    debug:
+      var: nginx_port
